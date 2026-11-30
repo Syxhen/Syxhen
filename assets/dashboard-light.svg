@@ -92,37 +92,34 @@
   <!-- Cell 1: Repositories -->
   <rect x="24" y="236" width="170" height="80" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1" />
   <text x="38" y="254" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#656d76">REPOSITORIES</text>
-  <text x="38" y="285" font-size="21" font-weight="700" fill="#1f2328">1 <tspan font-size="11.5" font-weight="500" fill="#656d76">public</tspan></text>
+  <text x="38" y="285" font-size="21" font-weight="700" fill="#1f2328">3 <tspan font-size="11.5" font-weight="500" fill="#656d76">public</tspan></text>
   <text x="38" y="304" font-size="10" fill="#656d76">Profile-wide overview</text>
 
   <!-- Cell 2: Commits (12M) -->
   <rect x="206" y="236" width="196" height="80" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1" />
   <text x="220" y="254" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#656d76">COMMITS (12M)</text>
-  <text x="220" y="285" font-size="21" font-weight="700" fill="#1f2328">0</text>
-  <polyline fill="none" stroke="#1a7f37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="286.0,289.0 300.3,281.3 314.6,285.1 328.9,273.6 343.1,277.4 357.4,265.9 371.7,269.7 386.0,262.0" />
+  <text x="220" y="285" font-size="21" font-weight="700" fill="#1f2328">53</text>
+  <polyline fill="none" stroke="#1a7f37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="286.0,289.0 300.3,289.0 314.6,283.6 328.9,289.0 343.1,279.1 357.4,275.5 371.7,262.0 386.0,286.3" />
   <text x="220" y="304" font-size="10" fill="#656d76">Last 8 weeks trend</text>
 
   <!-- Cell 3: Activity / Streak -->
   <rect x="414" y="236" width="166" height="80" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1" />
   <text x="428" y="254" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#656d76">ACTIVITY</text>
-  <text x="428" y="285" font-size="21" font-weight="700" fill="#1f2328">0d <tspan font-size="11.5" font-weight="500" fill="#656d76">streak</tspan></text>
+  <text x="428" y="285" font-size="21" font-weight="700" fill="#1f2328">4d <tspan font-size="11.5" font-weight="500" fill="#656d76">streak</tspan></text>
   <text x="428" y="304" font-size="10" fill="#656d76">Synced every 6h</text>
 
   <!-- Cell 4: Top Languages -->
   <rect x="592" y="236" width="244" height="80" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1" />
   <text x="606" y="254" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#656d76">TOP LANGUAGES</text>
   <g clip-path="url(#lang-bar-clip)">
-      <rect x="606.0" y="274" width="75.6" height="8" fill="#3572A5" />
-      <rect x="681.6" y="274" width="54.0" height="8" fill="#555555" />
-      <rect x="735.6" y="274" width="47.5" height="8" fill="#1a7f37" />
-      <rect x="783.1" y="274" width="38.9" height="8" fill="#7F52FF" />
+      <rect x="606.0" y="274" width="187.9" height="8" fill="#3572A5" />
+      <rect x="793.9" y="274" width="19.4" height="8" fill="#555555" />
+      <rect x="813.4" y="274" width="8.6" height="8" fill="#1a7f37" />
   </g>
   <circle cx="609.0" cy="300" r="3.2" fill="#3572A5" />
-  <text fill="#656d76" x="616.0" y="303.5" font-size="9.5">Py 35%</text>
-  <circle cx="665.0" cy="300" r="3.2" fill="#555555" />
-  <text fill="#656d76" x="672.0" y="303.5" font-size="9.5">C 25%</text>
-  <circle cx="721.0" cy="300" r="3.2" fill="#1a7f37" />
-  <text fill="#656d76" x="728.0" y="303.5" font-size="9.5">Bash 22%</text>
-  <circle cx="777.0" cy="300" r="3.2" fill="#7F52FF" />
-  <text fill="#656d76" x="784.0" y="303.5" font-size="9.5">Kt 18%</text>
+  <text fill="#656d76" x="616.0" y="303.5" font-size="9.5">Kt 87%</text>
+  <circle cx="677.0" cy="300" r="3.2" fill="#555555" />
+  <text fill="#656d76" x="684.0" y="303.5" font-size="9.5">Bash 9%</text>
+  <circle cx="745.0" cy="300" r="3.2" fill="#1a7f37" />
+  <text fill="#656d76" x="752.0" y="303.5" font-size="9.5">Py 4%</text>
 </svg>
