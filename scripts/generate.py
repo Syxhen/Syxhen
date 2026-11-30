@@ -430,13 +430,18 @@ def render_stack_table(stack_groups: list[dict]) -> str:
     for row_idx in range(0, len(stack_groups), 2):
         cells: list[str] = []
         for group in stack_groups[row_idx : row_idx + 2]:
-            imgs = "\n      ".join(
+            tags = [
                 f'<img height="25" alt="{html.escape(item["name"])}" src="{build_badge_url(item)}" />'
                 for item in group["items"]
-            )
+            ]
+            if len(tags) > 4:
+                mid = (len(tags) + 1) // 2
+                imgs = "\n      ".join(tags[:mid]) + "\n      <br />\n      " + "\n      ".join(tags[mid:])
+            else:
+                imgs = "\n      ".join(tags)
             cells.append(
-                f'    <td align="center" width="50%">\n'
-                f'      <b>{html.escape(group["title"])}</b><br /><br />\n'
+                f'    <td align="center" width="440">\n'
+                f'      <b>{html.escape(group["title"])}</b><br />\n'
                 f'      {imgs}\n'
                 f'    </td>'
             )
