@@ -1,0 +1,79 @@
+{
+  "username": "Syxhen",
+  "theme": "github",
+  "available_themes": ["github", "tokyo", "catppuccin", "matrix"],
+  "terminal": {
+    "title": "syxhen@github: ~ — zsh",
+    "prompt": "neofetch --profile --live",
+    "tag": "~/sys",
+    "emblem_label": ":: SYXHEN ::"
+  },
+  "neofetch": [
+    { "key": "Role", "value": "IT & CS Student" },
+    { "key": "Systems", "value": "Fedora · CachyOS · Proxmox · Win / WSL 2" },
+    { "key": "Languages", "value": "C · Python · Java · Kotlin · Bash · Web" },
+    { "key": "Tools", "value": "Neovim · VS Code · Git · Docker · CLIs" },
+    { "key": "Focus", "value": "Systems · Networking · Building & Writing" }
+  ],
+  "fallback_stats": {
+    "public_repos": 1,
+    "commits_12m": 0,
+    "streak_days": 0,
+    "sparkline": [2, 4, 3, 6, 5, 8, 7, 9],
+    "top_languages": [
+      { "name": "Python", "pct": 35 },
+      { "name": "C", "pct": 25 },
+      { "name": "Bash", "pct": 22 },
+      { "name": "Kotlin", "pct": 18 }
+    ]
+  },
+  "stack": [
+    {
+      "title": "Languages",
+      "items": [
+        { "name": "C", "color": "00599C", "logo": "c" },
+        { "name": "Python", "color": "3776AB", "logo": "python" },
+        { "name": "Java", "color": "ED8B00", "logo": "openjdk" },
+        { "name": "Kotlin", "color": "7F52FF", "logo": "kotlin" },
+        { "name": "CSS", "color": "1572B6", "logo": "css" },
+        { "name": "HTML", "color": "E34F26", "logo": "html5" },
+        { "name": "Bash", "color": "4EAA25", "logo": "gnubash" }
+      ]
+    },
+    {
+      "title": "OS & Systems",
+      "items": [
+        { "name": "Windows", "color": "0078D6", "custom_icon": "windows" },
+        { "name": "WSL 2", "color": "2E3440", "logo": "linux" },
+        { "name": "Fedora", "color": "51A2DA", "logo": "fedora" },
+        { "name": "CachyOS", "color": "00AA88", "logo": "cachyos" },
+        { "name": "Proxmox", "color": "E57000", "logo": "proxmox" },
+        { "name": "Android", "color": "34A853", "logo": "android" },
+        { "name": "Networking", "color": "0EA5E9", "custom_icon": "networking" }
+      ]
+    },
+    {
+      "title": "Tools & Editors",
+      "items": [
+        { "name": "Git", "color": "F05032", "logo": "git" },
+        { "name": "GitHub", "color": "181717", "logo": "github" },
+        { "name": "Codeberg", "color": "2185D0", "logo": "codeberg" },
+        { "name": "VS Code", "color": "007ACC", "custom_icon": "vscode" },
+        { "name": "Neovim", "color": "57A143", "logo": "neovim" },
+        { "name": "Code CLI", "color": "2D333B", "custom_icon": "codecli" },
+        { "name": "Antigravity CLI", "color": "4285F4", "custom_icon": "antigravity" }
+      ]
+    },
+    {
+      "title": "Workflow & Writing",
+      "items": [
+        { "name": "Docker", "color": "2496ED", "logo": "docker" },
+        { "name": "GitHub Actions", "color": "2088FF", "logo": "githubactions" },
+        { "name": "Markdown", "color": "24292F", "logo": "markdown" },
+        { "name": "LaTeX", "color": "008080", "logo": "latex" },
+        { "name": "YAML", "color": "CB171E", "logo": "yaml" },
+        { "name": "SSH", "color": "4A5568", "custom_icon": "ssh" }
+      ]
+    }
+  ]
+}
