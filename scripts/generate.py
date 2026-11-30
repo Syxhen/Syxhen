@@ -170,10 +170,13 @@ def fetch_github_stats(username: str, token: str) -> dict | None:
     contrib = user["contributionsCollection"]
 
     lang_totals: dict[str, int] = {}
+    lang_colors: dict[str, str] = {}
     for repo in repos.get("nodes", []):
         for edge in repo.get("languages", {}).get("edges", []):
             name = edge["node"]["name"]
             lang_totals[name] = lang_totals.get(name, 0) + int(edge["size"])
+            if edge["node"].get("color"):
+                lang_colors.setdefault(name, edge["node"]["color"])
 
     top_languages = []
     total_bytes = sum(lang_totals.values())
@@ -183,7 +186,10 @@ def fetch_github_stats(username: str, token: str) -> dict | None:
         raw_pcts = [round(size * 100 / ranked_sum) for _, size in ranked]
         if raw_pcts:
             raw_pcts[0] += 100 - sum(raw_pcts)
-        top_languages = [{"name": name, "pct": pct} for (name, _), pct in zip(ranked, raw_pcts)]
+        top_languages = [
+            {"name": name, "pct": pct, "color": lang_colors.get(name)}
+            for (name, _), pct in zip(ranked, raw_pcts)
+        ]
 
     weeks = contrib.get("contributionCalendar", {}).get("weeks", [])
     weekly_totals = [
@@ -252,7 +258,7 @@ def render_dashboard_svg(config: dict, stats: dict, mode: str) -> str:
     term = config["terminal"]
     username = config["username"]
     handle_lower = username.lower()
-    cursor_x = 41 + len(term["prompt"]) * 8 + 8
+    cursor_x = round(41 + len(term["prompt"]) * 7.8 + 4)
 
     info_rows = config.get("neofetch", [])[:5]
     info_markup = "\n".join(
@@ -276,7 +282,7 @@ def render_dashboard_svg(config: dict, stats: dict, mode: str) -> str:
     legend_x = 609.0
 
     for idx, item in enumerate(langs):
-        color = palette["langs"][idx % len(palette["langs"])]
+        color = item.get("color") or palette["langs"][idx % len(palette["langs"])]
         if idx == len(langs) - 1:
             width = max(0.0, 606.0 + bar_total_w - bar_x)
         else:
@@ -424,16 +430,14 @@ def render_stack_table(stack_groups: list[dict]) -> str:
     for row_idx in range(0, len(stack_groups), 2):
         cells: list[str] = []
         for group in stack_groups[row_idx : row_idx + 2]:
-            imgs = "\n        ".join(
+            imgs = "\n      ".join(
                 f'<img height="25" alt="{html.escape(item["name"])}" src="{build_badge_url(item)}" />'
                 for item in group["items"]
             )
             cells.append(
                 f'    <td align="center" width="50%">\n'
-                f'      <h4>{html.escape(group["title"])}</h4>\n'
-                f'      <p>\n'
-                f'        {imgs}\n'
-                f'      </p>\n'
+                f'      <b>{html.escape(group["title"])}</b><br /><br />\n'
+                f'      {imgs}\n'
                 f'    </td>'
             )
         rows.append("  <tr>\n" + "\n".join(cells) + "\n  </tr>")
