@@ -98,8 +98,8 @@
   <!-- Cell 2: Commits (12M) -->
   <rect x="206" y="236" width="196" height="80" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
   <text x="220" y="254" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#8b949e">COMMITS (12M)</text>
-  <text x="220" y="285" font-size="21" font-weight="700" fill="#e6edf3">59</text>
-  <polyline fill="none" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="286.0,289.0 300.3,289.0 314.6,283.6 328.9,289.0 343.1,279.1 357.4,275.5 371.7,262.0 386.0,280.0" />
+  <text x="220" y="285" font-size="21" font-weight="700" fill="#e6edf3">60</text>
+  <polyline fill="none" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="286.0,289.0 300.3,289.0 314.6,283.6 328.9,289.0 343.1,279.1 357.4,275.5 371.7,262.0 386.0,278.2" />
   <text x="220" y="304" font-size="10" fill="#8b949e">Last 8 weeks trend</text>
 
   <!-- Cell 3: Activity / Streak -->
@@ -112,14 +112,14 @@
   <rect x="592" y="236" width="244" height="80" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
   <text x="606" y="254" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#8b949e">TOP LANGUAGES</text>
   <g clip-path="url(#lang-bar-clip)">
-      <rect x="606.0" y="274" width="187.9" height="8" fill="#A97BFF" />
-      <rect x="793.9" y="274" width="19.4" height="8" fill="#89e051" />
+      <rect x="606.0" y="274" width="190.1" height="8" fill="#A97BFF" />
+      <rect x="796.1" y="274" width="17.3" height="8" fill="#89e051" />
       <rect x="813.4" y="274" width="8.6" height="8" fill="#3572A5" />
   </g>
   <circle cx="609.0" cy="300" r="3.2" fill="#A97BFF" />
-  <text fill="#8b949e" x="616.0" y="303.5" font-size="9.5">Kt 87%</text>
+  <text fill="#8b949e" x="616.0" y="303.5" font-size="9.5">Kt 88%</text>
   <circle cx="677.0" cy="300" r="3.2" fill="#89e051" />
-  <text fill="#8b949e" x="684.0" y="303.5" font-size="9.5">Bash 9%</text>
+  <text fill="#8b949e" x="684.0" y="303.5" font-size="9.5">Bash 8%</text>
   <circle cx="745.0" cy="300" r="3.2" fill="#3572A5" />
   <text fill="#8b949e" x="752.0" y="303.5" font-size="9.5">Py 4%</text>
 </svg>
