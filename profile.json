@@ -11,7 +11,7 @@
   "neofetch": [
     { "key": "Role", "value": "IT & CS Student" },
     { "key": "Systems", "value": "Fedora · CachyOS · Proxmox · Win / WSL 2" },
-    { "key": "Languages", "value": "C · Python · Java · Kotlin · Bash · Web" },
+    { "key": "Languages", "value": "C · C# · Python · Java · Kotlin · Bash · Web" },
     { "key": "Tools", "value": "Neovim · VS Code · Git · Docker · CLIs" },
     { "key": "Focus", "value": "Systems · Networking · Building & Writing" }
   ],
@@ -30,8 +30,10 @@
   "stack": [
     {
       "title": "Languages",
+      "icon": "languages",
       "items": [
         { "name": "C", "color": "00599C", "logo": "c" },
+        { "name": "C#", "color": "68217A", "custom_icon": "csharp" },
         { "name": "Python", "color": "3776AB", "logo": "python" },
         { "name": "Java", "color": "ED8B00", "logo": "openjdk" },
         { "name": "Kotlin", "color": "7F52FF", "logo": "kotlin" },
@@ -42,6 +44,7 @@
     },
     {
       "title": "OS & Systems",
+      "icon": "systems",
       "items": [
         { "name": "Windows", "color": "0078D6", "custom_icon": "windows" },
         { "name": "WSL 2", "color": "2E3440", "logo": "linux" },
@@ -54,18 +57,19 @@
     },
     {
       "title": "Tools & Editors",
+      "icon": "tools",
       "items": [
         { "name": "Git", "color": "F05032", "logo": "git" },
         { "name": "GitHub", "color": "181717", "logo": "github" },
         { "name": "Codeberg", "color": "2185D0", "logo": "codeberg" },
         { "name": "VS Code", "color": "007ACC", "custom_icon": "vscode" },
         { "name": "Neovim", "color": "57A143", "logo": "neovim" },
-        { "name": "Code CLI", "color": "2D333B", "custom_icon": "codecli" },
-        { "name": "Antigravity CLI", "color": "4285F4", "custom_icon": "antigravity" }
+        { "name": "Code CLI", "color": "2D333B", "custom_icon": "codecli" }
       ]
     },
     {
       "title": "Workflow & Writing",
+      "icon": "workflow",
       "items": [
         { "name": "Docker", "color": "2496ED", "logo": "docker" },
         { "name": "GitHub Actions", "color": "2088FF", "logo": "githubactions" },

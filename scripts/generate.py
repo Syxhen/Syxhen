@@ -108,7 +108,7 @@ CUSTOM_ICONS: dict[str, str] = {
     "networking": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="1.4"><circle cx="8" cy="8" r="6"/><ellipse cx="8" cy="8" rx="2.7" ry="6"/><path d="M2 8h12"/></svg>',
     "vscode": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="1.4" stroke-linejoin="round"><path d="M11.8 2L14 3.1v9.8L11.8 14 5.2 8.7 2.8 10.6 2 9.9l2-1.9-2-1.9.8-.7 2.4 1.9L11.8 2z"/></svg>',
     "codecli": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="2.5" width="13" height="11" rx="2"/><path d="M4.5 6l2.5 2-2.5 2M8 10h3.2"/></svg>',
-    "antigravity": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2L13.2 13.5 8 10.6 2.8 13.5z"/></svg>',
+    "csharp": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M1.194 7.543v8.913c0 1.103.588 2.122 1.544 2.674l7.718 4.456a3.086 3.086 0 0 0 3.088 0l7.718-4.456a3.087 3.087 0 0 0 1.544-2.674V7.543a3.084 3.084 0 0 0-1.544-2.673L13.544.414a3.086 3.086 0 0 0-3.088 0L2.738 4.87a3.085 3.085 0 0 0-1.544 2.673Zm5.403 2.914v3.087a.77.77 0 0 0 .772.772.773.773 0 0 0 .772-.772.773.773 0 0 1 1.317-.546.775.775 0 0 1 .226.546 2.314 2.314 0 1 1-4.631 0v-3.087c0-.615.244-1.203.679-1.637a2.312 2.312 0 0 1 3.274 0c.434.434.678 1.023.678 1.637a.769.769 0 0 1-.226.545.767.767 0 0 1-1.091 0 .77.77 0 0 1-.226-.545.77.77 0 0 0-.772-.772.771.771 0 0 0-.772.772Zm12.35 3.087a.77.77 0 0 1-.772.772h-.772v.772a.773.773 0 0 1-1.544 0v-.772h-1.544v.772a.773.773 0 0 1-1.317.546.775.775 0 0 1-.226-.546v-.772H12a.771.771 0 1 1 0-1.544h.772v-1.543H12a.77.77 0 1 1 0-1.544h.772v-.772a.773.773 0 0 1 1.317-.546.775.775 0 0 1 .226.546v.772h1.544v-.772a.773.773 0 0 1 1.544 0v.772h.772a.772.772 0 0 1 0 1.544h-.772v1.543h.772a.776.776 0 0 1 .772.772Zm-3.088-2.315h-1.544v1.543h1.544v-1.543Z"/></svg>',
     "ssh": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.2" cy="8" r="2.7"/><path d="M7.9 8H14M11.5 8v2.2M13.5 8v1.6"/></svg>',
 }
 
@@ -416,7 +416,7 @@ def build_badge_url(badge: dict) -> str:
     if "custom_icon" in badge:
         raw_svg = CUSTOM_ICONS[badge["custom_icon"]].encode("utf-8")
         b64 = base64.b64encode(raw_svg).decode("ascii")
-        logo_param = "data:image/svg+xml;base64," + urllib.parse.quote(b64, safe="")
+        logo_param = "data:image/svg%2Bxml;base64," + urllib.parse.quote(b64, safe="")
         return f"https://img.shields.io/badge/{label}-{color}?style=flat&logo={logo_param}"
 
     logo = urllib.parse.quote(badge["logo"], safe="")
@@ -441,7 +441,7 @@ def render_stack_table(stack_groups: list[dict]) -> str:
                 imgs = "\n      ".join(tags)
             cells.append(
                 f'    <td align="center" width="440">\n'
-                f'      <b>{html.escape(group["title"])}</b><br />\n'
+                f'      <img src="./assets/{group["icon"]}.svg" height="20" alt="" align="absmiddle" /> <b>{html.escape(group["title"])}</b><br />\n'
                 f'      {imgs}\n'
                 f'    </td>'
             )

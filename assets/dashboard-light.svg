@@ -79,7 +79,7 @@
     <text fill="#0969da" x="306" y="136" font-weight="700">Systems</text>
     <text fill="#1f2328" x="404" y="136">Fedora · CachyOS · Proxmox · Win / WSL 2</text>
     <text fill="#0969da" x="306" y="157" font-weight="700">Languages</text>
-    <text fill="#1f2328" x="404" y="157">C · Python · Java · Kotlin · Bash · Web</text>
+    <text fill="#1f2328" x="404" y="157">C · C# · Python · Java · Kotlin · Bash · Web</text>
     <text fill="#0969da" x="306" y="178" font-weight="700">Tools</text>
     <text fill="#1f2328" x="404" y="178">Neovim · VS Code · Git · Docker · CLIs</text>
     <text fill="#0969da" x="306" y="199" font-weight="700">Focus</text>
