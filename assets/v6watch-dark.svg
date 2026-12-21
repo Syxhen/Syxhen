@@ -11,4 +11,9 @@
     <text x="20" y="80">IPv6 prefix and restore connectivity</text>
     <text x="20" y="101">automatically.</text>
   </g>
+  <g id="stars" transform="translate(380 127)">
+    <title>4 GitHub stars</title>
+    <path d="M0-8 2.4-2.7 8-2 4 2 5 7 0 4.5-5 7-4 2-8-2-2.4-2.7Z" fill="#e3b341"/>
+    <text x="14" y="5" font-family="Consolas, monospace" font-size="13" fill="#a4aeba">4</text>
+  </g>
 </svg>

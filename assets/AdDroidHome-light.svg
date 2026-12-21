@@ -11,4 +11,9 @@
     <text x="20" y="80">on your self-hosted AdGuard Home server</text>
     <text x="20" y="101">from Android.</text>
   </g>
+  <g id="stars" transform="translate(372 127)">
+    <title>13 GitHub stars</title>
+    <path d="M0-8 2.4-2.7 8-2 4 2 5 7 0 4.5-5 7-4 2-8-2-2.4-2.7Z" fill="#b07800"/>
+    <text x="14" y="5" font-family="Consolas, monospace" font-size="13" fill="#505d69">13</text>
+  </g>
 </svg>

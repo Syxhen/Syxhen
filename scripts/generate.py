@@ -118,6 +118,8 @@ query($login: String!) {
     repositories(privacy: PUBLIC, isFork: false, first: 100, ownerAffiliations: OWNER) {
       totalCount
       nodes {
+        name
+        stargazerCount
         languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
           edges {
             size
@@ -208,11 +210,34 @@ def fetch_github_stats(username: str, token: str) -> dict | None:
 
     return {
         "public_repos": int(repos["totalCount"]),
+        "stars": {repo["name"]: repo["stargazerCount"] for repo in repos["nodes"]},
         "commits_12m": int(contrib["totalCommitContributions"]) + int(contrib["restrictedContributionsCount"]),
         "streak_days": streak,
         "sparkline": weekly_totals if weekly_totals else [0] * 8,
         "top_languages": top_languages,
     }
+
+
+def sync_project_stars(stars: dict[str, int]) -> None:
+    """Keep the last published counts when live data is unavailable."""
+    for project in ("AdDroidHome", "v6watch"):
+        count = stars.get(project)
+        if count is None:
+            continue
+        x = 388 - 8 * len(str(count))
+        for mode, gold, label in (("dark", "#e3b341", "#a4aeba"), ("light", "#b07800", "#505d69")):
+            path = ASSETS_DIR / f"{project}-{mode}.svg"
+            svg = path.read_text(encoding="utf-8")
+            counter = f"""<g id="stars" transform="translate({x} 127)">
+    <title>{count} GitHub stars</title>
+    <path d="M0-8 2.4-2.7 8-2 4 2 5 7 0 4.5-5 7-4 2-8-2-2.4-2.7Z" fill="{gold}"/>
+    <text x="14" y="5" font-family="Consolas, monospace" font-size="13" fill="{label}">{count}</text>
+  </g>"""
+            updated, matches = re.subn(r'<g id="stars".*?</g>', counter, svg, flags=re.DOTALL)
+            if matches != 1:
+                raise ValueError(f"Expected one star counter in {path}")
+            if updated != svg:
+                path.write_text(updated, encoding="utf-8")
 
 
 def build_sparkline_points(values: list[int]) -> str:
@@ -482,6 +507,7 @@ def main() -> int:
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     (ASSETS_DIR / "dashboard-dark.svg").write_text(render_dashboard_svg(config, stats, "dark"), encoding="utf-8")
     (ASSETS_DIR / "dashboard-light.svg").write_text(render_dashboard_svg(config, stats, "light"), encoding="utf-8")
+    sync_project_stars(stats.get("stars", {}))
     sync_readme_stack(config)
     return 0
 
